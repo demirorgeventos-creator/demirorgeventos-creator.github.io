@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de proveedores · DEMIR</title>
+<style>
+:root{--ivory:#FAF8F3;--beige:#E9E0D4;--gold:#B69A65;--gold-d:#8C7A55;--ink:#242321;--taupe:#A99C8B;--dk2:#5B534A;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ivory);color:var(--ink);font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:Cambria,Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid var(--beige);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand .t{font-family:Cambria,Georgia,serif;font-size:26px;letter-spacing:6px;color:var(--ink)}
+.brand .s{font-size:11px;letter-spacing:4px;color:var(--taupe);text-transform:uppercase}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--beige);border-radius:999px;padding:3px}
+.seg button{padding:8px 16px;border-radius:999px;font-weight:600;color:var(--dk2)}
+.seg button.on{background:var(--ink);color:var(--ivory)}
+.btn{padding:9px 16px;border-radius:999px;border:1px solid var(--ink);font-weight:600}
+.btn.fill{background:var(--ink);color:var(--ivory)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.on{background:var(--gold);border-color:var(--gold)}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.danger{border-color:#9b2c2c;color:#9b2c2c}
+main{max-width:1200px;margin:0 auto;padding:18px 20px 80px}
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--beige);color:var(--dk2);font-weight:600;font-size:15px}
+.chip.on{background:var(--ink);color:var(--ivory)}
+.lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(36,35,33,.08);display:flex;flex-direction:column;cursor:pointer}
+.cover{position:relative;aspect-ratio:4/3;background:var(--beige);display:flex;align-items:center;justify-content:center;color:var(--taupe);font-size:14px}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:rgba(250,248,243,.92);font-size:22px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.heart.on{color:#b3263e}
+.count{position:absolute;left:10px;bottom:10px;background:rgba(36,35,33,.75);color:var(--ivory);font-size:12px;padding:3px 9px;border-radius:999px}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.cbody h3{font-size:20px;font-weight:700}
+.meta{font-size:14px;color:var(--dk2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--taupe);color:var(--dk2)}
+.price{font-weight:700;font-size:17px;margin-top:2px}
+.nivel{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold-d)}
+.cact{display:flex;gap:8px;margin-top:8px}
+.empty{text-align:center;padding:60px 20px;color:var(--dk2)}
+.empty h2{margin-bottom:8px}
+.overlay{position:fixed;inset:0;background:rgba(36,35,33,.7);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px}
+.modal{background:var(--ivory);border-radius:16px;width:100%;max-width:880px;margin:auto;position:relative;overflow:hidden}
+.close{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(250,248,243,.95);font-size:22px;line-height:40px;text-align:center}
+.gal{background:var(--ink);position:relative;touch-action:pan-y}
+.gal .main{width:100%;max-height:62vh;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;color:var(--taupe)}
+.gal .main img{width:100%;height:100%;object-fit:contain;display:block}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(250,248,243,.9);font-size:22px}
+.arrow.l{left:10px}.arrow.r{right:10px}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#1a1918}
+.thumbs img{width:76px;height:56px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;flex:none}
+.thumbs img.on{opacity:1;outline:2px solid var(--gold)}
+.dbody{padding:20px 24px 26px;display:flex;flex-direction:column;gap:14px}
+.dbody h2{font-size:30px}
+.sec h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);margin-bottom:4px}
+.sec p{white-space:pre-wrap;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--beige);border-radius:12px;padding:12px 14px}
+.private{border:1px dashed var(--gold-d)}
+form{padding:22px 24px 26px;display:grid;gap:12px}
+form h2{font-size:26px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dk2)}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--taupe);border-radius:10px;background:var(--white);color:var(--ink);width:100%}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fphotos{display:flex;flex-wrap:wrap;gap:8px}
+.fp{position:relative;width:96px;height:72px}
+.fp img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.fp button{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--ivory);font-size:13px;line-height:24px}
+.fp .x{top:-6px;right:-6px}.fp .st{bottom:-6px;left:-6px}.fp .st.on{background:var(--gold)}
+.sugs{display:flex;flex-wrap:wrap;gap:6px}
+.sugs .chip{font-size:13px;padding:4px 10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.favlist li{margin:0 0 6px 20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--ivory);padding:10px 18px;border-radius:999px;z-index:99;font-size:14px}
+.err{color:#9b2c2c;font-size:14px;min-height:18px}.loading{text-align:center;padding:50px;color:var(--dk2)}
+@media(max-width:640px){.two{grid-template-columns:1fr}.brand .t{font-size:22px}header{padding:10px 14px}main{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="t">DEMIR</div><div class="s">Catálogo de proveedores</div></div>
+  <div class="bar" id="bar"></div>
+</header>
+<main>
+  <div class="filters" id="filters"></div>
+  <div id="content"></div>
+</main>
+<div id="layer"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* ====== Conexión: mismo proyecto de demir-config-shared. Cámbiala aquí si usas otro proyecto ====== */
+const FB_CONFIG={
+  apiKey:"AIzaSyBSUYwd2cagF8GVv2E7IpMXinHNphPjMRM",
+  authDomain:"nat-luis-bf4d8.firebaseapp.com",
+  databaseURL:"https://nat-luis-bf4d8-default-rtdb.firebaseio.com",
+  projectId:"nat-luis-bf4d8"
+};
+const app=initializeApp(FB_CONFIG,"demir-catalogo");
+const db=getDatabase(app);
+const auth=getAuth(app);
+const R_=p=>ref(db,"catalogo/"+p);
+
+const TIPOS=["Venue","Catering","Fotografía y video","Música","Decoración","Otros"];
+const NIVELES=["","Esencial","Intermedio","Premium"];
+const ESTILOS_SUG=["Minimalista","Jardín","Hacienda","Clásico","Fiesta","Rústico","Moderno","Romántico","Íntimo","Elegante"];
+const S={mode:"presentar",costos:false,tipo:"Todos",estilo:"Todos",nivel:0,provs:[],user:null,loading:true,
+  favs:new Set(JSON.parse(localStorage.getItem("demir-cat-favs")||"[]")),fotos:{},rev:{},after:null};
+const R={fichas:{},mini:{},priv:{}};
+let unsubPriv=null;
+
+/* ---------- Utilidades ---------- */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Number(n).toLocaleString("es-MX");
+const uid=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const saveFavs=()=>localStorage.setItem("demir-cat-favs",JSON.stringify([...S.favs]));
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
+function priceText(p){if(!p.precioMin&&!p.precioMax)return"";const a=p.precioMin?money(p.precioMin):"",b=p.precioMax?money(p.precioMax):"";const r=a&&b&&a!==b?a+" – "+b:(a||b);return r+(p.unidad==="persona"?" por persona":" total")}
+const showCosts=()=>!!S.user&&(S.mode==="editar"||S.costos);
+const errMsg=e=>/PERMISSION_DENIED|permission/i.test(e?.code||e?.message||"")?"Sin permiso: revisa las reglas de Firebase":"No se pudo completar ("+(e?.code||e?.message||"error")+")";
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function drawJpeg(img,max,q){let w=img.width,h=img.height;const r=Math.min(1,max/Math.max(w,h));w=Math.round(w*r);h=Math.round(h*r);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);return c.toDataURL("image/jpeg",q)}
+async function fileToDataURL(file){const url=URL.createObjectURL(file);try{return drawJpeg(await loadImg(url),1100,.72)}finally{URL.revokeObjectURL(url)}}
+const redim=async(d,max,q)=>drawJpeg(await loadImg(d),max,q);
+
+/* ---------- Datos en la nube ---------- */
+const arr=v=>Array.isArray(v)?v:Object.values(v||{});
+function rebuild(){
+  S.provs=Object.entries(R.fichas).map(([id,f])=>{
+    if(S.rev[id]!==undefined&&S.rev[id]!==f.rev)delete S.fotos[id];
+    S.rev[id]=f.rev;
+    return {id,...f,estilos:arr(f.estilos),mini:R.mini[id]||null,...(S.user?(R.priv[id]||{}):{})};
+  });
+  S.loading=false;render();
+}
+onValue(R_("publico/fichas"),s=>{R.fichas=s.val()||{};rebuild()},e=>{S.loading=false;render();toast(errMsg(e))});
+onValue(R_("publico/mini"),s=>{R.mini=s.val()||{};rebuild()},()=>{});
+function listenPriv(){
+  if(unsubPriv){unsubPriv();unsubPriv=null}
+  R.priv={};
+  if(S.user)unsubPriv=onValue(R_("privado"),s=>{R.priv=s.val()||{};rebuild()},e=>toast(errMsg(e)));
+}
+onAuthStateChanged(auth,u=>{
+  S.user=u;
+  if(!u){S.mode="presentar";S.costos=false;S.nivel=0}
+  listenPriv();rebuild();
+  if(u&&S.after){const f=S.after;S.after=null;closeModal();f()}
+});
+async function getFotos(id){
+  if(S.fotos[id])return S.fotos[id];
+  const s=await get(R_("publico/fotos/"+id));
+  return S.fotos[id]=arr(s.val());
+}
+async function guardar(p){
+  const fotos=(p.fotos||[]).slice();
+  const por=Math.min(Number(p.portada)||0,Math.max(fotos.length-1,0));
+  if(fotos.length&&por>0){const [f]=fotos.splice(por,1);fotos.unshift(f)}
+  const mini=fotos.length?await redim(fotos[0],480,.7):null;
+  const num=v=>v===""||v==null?null:Number(v);
+  const up={};
+  up["publico/fichas/"+p.id]={tipo:p.tipo,nombre:String(p.nombre).trim(),estilos:p.estilos||[],ubicacion:p.ubicacion||"",capacidad:num(p.capacidad),incluye:p.incluye||"",noIncluye:p.noIncluye||"",nFotos:fotos.length,rev:Date.now()};
+  up["publico/mini/"+p.id]=mini;
+  up["publico/fotos/"+p.id]=fotos.length?fotos:null;
+  up["privado/"+p.id]={nivel:Number(p.nivel)||2,precioMin:num(p.precioMin),precioMax:num(p.precioMax),unidad:p.unidad||"total",contacto:p.contacto||"",notas:p.notas||""};
+  await update(ref(db,"catalogo"),up);
+  S.fotos[p.id]=fotos;
+}
+async function borrar(id){
+  await update(ref(db,"catalogo"),{["publico/fichas/"+id]:null,["publico/mini/"+id]:null,["publico/fotos/"+id]:null,["privado/"+id]:null});
+  delete S.fotos[id];S.favs.delete(id);saveFavs();
+}
+
+/* ---------- Encabezado ---------- */
+function renderBar(){
+  const b=document.getElementById("bar");
+  let h=`<div class="seg"><button class="${S.mode==="presentar"?"on":""}" data-a="mode" data-v="presentar">Presentar</button><button class="${S.mode==="editar"?"on":""}" data-a="mode" data-v="editar">Editar</button></div>`;
+  if(S.mode==="presentar"){
+    h+=`<button class="btn ${S.costos&&S.user?"on":""}" data-a="costos">${S.costos&&S.user?"Ocultar costos":"Mostrar costos"}</button>`;
+    h+=`<button class="btn fill" data-a="favs">♥ Favoritos (${S.favs.size})</button>`;
+  }else{
+    h+=`<button class="btn gold" data-a="nuevo">+ Agregar proveedor</button><button class="btn small" data-a="export">Respaldo</button><button class="btn small" data-a="import">Importar</button><input type="file" id="imp" accept="application/json" hidden>`;
+  }
+  h+=S.user?`<button class="btn small" data-a="salir" title="${esc(S.user.email||"")}">Salir</button>`:`<button class="btn small" data-a="login">Iniciar sesión</button>`;
+  b.innerHTML=h;
+}
+
+/* ---------- Filtros y lista ---------- */
+function renderFilters(){
+  const estilos=[...new Set(S.provs.flatMap(p=>p.estilos||[]))].sort((a,b)=>a.localeCompare(b,"es"));
+  const f=document.getElementById("filters");
+  const chip=(a,v,cur,t)=>`<button class="chip ${cur===v?"on":""}" data-a="${a}" data-v="${esc(v)}">${esc(t??v)}</button>`;
+  let h=`<div><div class="lbl">Tipo</div><div class="chips">${chip("tipo","Todos",S.tipo)}${TIPOS.map(t=>chip("tipo",t,S.tipo)).join("")}</div></div>`;
+  if(estilos.length)h+=`<div><div class="lbl">Estilo</div><div class="chips">${chip("estilo","Todos",S.estilo)}${estilos.map(t=>chip("estilo",t,S.estilo)).join("")}</div></div>`;
+  if(showCosts())h+=`<div><div class="lbl">Nivel</div><div class="chips">${[0,1,2,3].map(n=>`<button class="chip ${S.nivel===n?"on":""}" data-a="nivel" data-v="${n}">${n?NIVELES[n]:"Todos"}</button>`).join("")}</div></div>`;
+  f.innerHTML=h;
+}
+function filtered(){
+  return S.provs.filter(p=>(S.tipo==="Todos"||p.tipo===S.tipo)&&(S.estilo==="Todos"||(p.estilos||[]).includes(S.estilo))&&(!showCosts()||!S.nivel||p.nivel===S.nivel))
+    .sort((a,b)=>TIPOS.indexOf(a.tipo)-TIPOS.indexOf(b.tipo)||(showCosts()?(a.nivel||0)-(b.nivel||0):0)||a.nombre.localeCompare(b.nombre,"es"));
+}
+function renderList(){
+  const c=document.getElementById("content"),list=filtered();
+  if(S.loading){c.innerHTML=`<div class="loading">Cargando catálogo…</div>`;return}
+  if(!S.provs.length){
+    c.innerHTML=`<div class="empty"><h2 class="serif">Aún no hay proveedores</h2><p>${S.mode==="editar"?"Toca “Agregar proveedor” para crear la primera ficha.":"Inicia sesión y cambia a “Editar” para agregar tus proveedores."}</p></div>`;return}
+  if(!list.length){c.innerHTML=`<div class="empty"><h2 class="serif">Sin resultados</h2><p>Prueba con otro filtro.</p></div>`;return}
+  c.innerHTML=`<div class="grid">`+list.map(p=>`<div class="card" data-a="ver" data-id="${p.id}">
+      <div class="cover">${p.mini?`<img src="${p.mini}" alt="${esc(p.nombre)}">`:"Sin foto"}
+        ${S.mode==="presentar"?`<button class="heart ${S.favs.has(p.id)?"on":""}" data-a="fav" data-id="${p.id}" aria-label="Favorito">${S.favs.has(p.id)?"♥":"♡"}</button>`:""}
+        ${(p.nFotos||0)>1?`<span class="count">${p.nFotos} fotos</span>`:""}</div>
+      <div class="cbody">
+        ${showCosts()&&p.nivel?`<div class="nivel">${NIVELES[p.nivel]}</div>`:""}
+        <h3 class="serif">${esc(p.nombre)}</h3>
+        <div class="meta">${esc(p.tipo)}${p.ubicacion?" · "+esc(p.ubicacion):""}${p.capacidad?" · hasta "+esc(p.capacidad)+" personas":""}</div>
+        <div class="tags">${(p.estilos||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join("")}</div>
+        ${showCosts()&&priceText(p)?`<div class="price">${esc(priceText(p))}</div>`:""}
+        ${S.mode==="editar"?`<div class="cact"><button class="btn small" data-a="editar" data-id="${p.id}">Editar</button><button class="btn small danger" data-a="borrar" data-id="${p.id}">Eliminar</button></div>`:""}
+      </div></div>`).join("")+`</div>`;
+}
+function render(){renderBar();renderFilters();renderList()}
+
+/* ---------- Modales ---------- */
+const layer=document.getElementById("layer");
+const G={cur:null,i:0};
+let F=null;
+function openModal(html,opts={}){layer.innerHTML=`<div class="overlay" data-a="overlay"><div class="modal">${opts.noClose?"":`<button class="close" data-a="cerrar" aria-label="Cerrar">×</button>`}${html}</div></div>`;document.body.style.overflow="hidden"}
+function closeModal(){layer.innerHTML="";document.body.style.overflow="";G.cur=null;F=null}
+function detalle(id,i=0){
+  const p=S.provs.find(x=>x.id===id);if(!p)return;
+  G.cur=p;G.i=i;
+  const cargadas=S.fotos[id];
+  const fotos=cargadas&&cargadas.length?cargadas:(p.mini?[p.mini]:[]);
+  const sec=(t,v)=>v?`<div class="sec"><h4>${t}</h4><p>${esc(v)}</p></div>`:"";
+  openModal(`
+    <div class="gal" id="gal">
+      <div class="main" id="gmain">${fotos.length?`<img src="${fotos[Math.min(i,fotos.length-1)]}" alt="">`:"Sin fotos"}</div>
+      ${!cargadas&&(p.nFotos||0)>1?`<div class="count" style="left:12px;bottom:12px;position:absolute">Cargando fotos…</div>`:""}
+      ${fotos.length>1?`<button class="arrow l" data-a="prev">‹</button><button class="arrow r" data-a="next">›</button>
+      <div class="thumbs">${fotos.map((f,k)=>`<img src="${f}" class="${k===i?"on":""}" data-a="thumb" data-v="${k}" alt="">`).join("")}</div>`:""}
+    </div>
+    <div class="dbody">
+      <div>${showCosts()&&p.nivel?`<div class="nivel">${NIVELES[p.nivel]}</div>`:""}<h2 class="serif">${esc(p.nombre)}</h2>
+        <div class="meta">${esc(p.tipo)}${p.ubicacion?" · "+esc(p.ubicacion):""}${p.capacidad?" · hasta "+esc(p.capacidad)+" personas":""}</div></div>
+      <div class="tags">${(p.estilos||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join("")}</div>
+      <div class="two">${p.incluye?`<div class="box">${sec("Qué incluye",p.incluye)}</div>`:""}${p.noIncluye?`<div class="box">${sec("Qué no incluye",p.noIncluye)}</div>`:""}</div>
+      ${showCosts()&&priceText(p)?`<div class="box"><div class="sec"><h4>Rango de inversión</h4><p class="price serif" style="font-size:24px">${esc(priceText(p))}</p></div></div>`:""}
+      ${showCosts()&&p.contacto?`<div class="sec"><h4>Contacto</h4><p>${esc(p.contacto)}</p></div>`:""}
+      ${S.mode==="editar"&&p.notas?`<div class="box private"><div class="sec"><h4>Notas privadas (solo tú)</h4><p>${esc(p.notas)}</p></div></div>`:""}
+      ${S.mode==="presentar"?`<div class="acts"><button class="btn ${S.favs.has(p.id)?"on":""}" data-a="fav2" data-id="${p.id}">${S.favs.has(p.id)?"♥ En favoritos":"♡ Me gusta"}</button></div>`:""}
+    </div>`);
+  const gal=document.getElementById("gal");let x0=null;
+  gal.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  gal.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx<0?1:-1);x0=null});
+  if(!cargadas&&(p.nFotos||0)>1){getFotos(id).then(()=>{if(G.cur&&G.cur.id===id)detalle(id,G.i)}).catch(e=>toast(errMsg(e)))}
+}
+function go(d){if(!G.cur)return;const n=(S.fotos[G.cur.id]||[]).length;if(n<2)return;detalle(G.cur.id,(G.i+d+n)%n)}
+
+/* ---------- Inicio de sesión ---------- */
+function loginModal(after){
+  S.after=after||null;
+  openModal(`<form id="lg" style="padding:24px;display:grid;gap:12px"><h2 class="serif">Iniciar sesión</h2>
+    <p class="meta">Solo tú necesitas entrar: es para editar proveedores y ver costos.</p>
+    <div class="f"><label>Correo</label><input name="email" type="email" required autocomplete="username"></div>
+    <div class="f"><label>Contraseña</label><input name="pass" type="password" required autocomplete="current-password"></div>
+    <div class="err" id="lgerr"></div>
+    <div class="acts"><button type="button" class="btn" data-a="cerrar">Cancelar</button><button class="btn fill" type="submit">Entrar</button></div></form>`,{noClose:true});
+  document.getElementById("lg").addEventListener("submit",async e=>{
+    e.preventDefault();const fd=new FormData(e.target);
+    try{await signInWithEmailAndPassword(auth,fd.get("email"),fd.get("pass"))}
+    catch(err){document.getElementById("lgerr").textContent=/invalid|wrong|user-not-found|credential/i.test(err.code||"")?"Correo o contraseña incorrectos":"No se pudo iniciar sesión ("+(err.code||"error")+")"}
+  });
+}
+
+/* ---------- Formulario ---------- */
+async function formulario(id){
+  const p=id?S.provs.find(x=>x.id===id):null;
+  if(p){
+    try{p.fotos=await getFotos(id)}catch(e){toast(errMsg(e));return}
+    F=JSON.parse(JSON.stringify(p));F.portada=0;
+  }else F={id:uid(),tipo:"Venue",nombre:"",nivel:2,estilos:[],ubicacion:"",capacidad:"",incluye:"",noIncluye:"",precioMin:"",precioMax:"",unidad:"total",contacto:"",notas:"",fotos:[],portada:0};
+  F._nuevo=!p;
+  pintaForm();
+}
+function pintaForm(){
+  const v=k=>esc(F[k]??"");
+  openModal(`<form id="frm" autocomplete="off">
+    <h2 class="serif">${F._nuevo?"Nuevo proveedor":"Editar proveedor"}</h2>
+    <div class="row">
+      <div class="f"><label>Tipo</label><select name="tipo">${TIPOS.map(t=>`<option ${F.tipo===t?"selected":""}>${t}</option>`).join("")}</select></div>
+      <div class="f"><label>Nivel</label><select name="nivel">${[1,2,3].map(n=>`<option value="${n}" ${Number(F.nivel)===n?"selected":""}>${NIVELES[n]}</option>`).join("")}</select></div>
+    </div>
+    <div class="f"><label>Nombre</label><input name="nombre" required value="${v("nombre")}"></div>
+    <div class="f"><label>Estilos (separados por coma)</label><input name="estilos" value="${esc((F.estilos||[]).join(", "))}" placeholder="Minimalista, Jardín, Fiesta">
+      <div class="sugs">${ESTILOS_SUG.map(s=>`<button type="button" class="chip" data-a="sug" data-v="${s}">+ ${s}</button>`).join("")}</div></div>
+    <div class="row">
+      <div class="f"><label>Ubicación</label><input name="ubicacion" value="${v("ubicacion")}"></div>
+      <div class="f"><label>Capacidad (personas)</label><input name="capacidad" type="number" min="0" value="${v("capacidad")}"></div>
+    </div>
+    <div class="f"><label>Qué incluye</label><textarea name="incluye">${v("incluye")}</textarea></div>
+    <div class="f"><label>Qué no incluye</label><textarea name="noIncluye">${v("noIncluye")}</textarea></div>
+    <div class="row">
+      <div class="f"><label>Precio desde ($)</label><input name="precioMin" type="number" min="0" value="${v("precioMin")}"></div>
+      <div class="f"><label>Precio hasta ($)</label><input name="precioMax" type="number" min="0" value="${v("precioMax")}"></div>
+      <div class="f"><label>El precio es</label><select name="unidad"><option value="total" ${F.unidad==="total"?"selected":""}>Total</option><option value="persona" ${F.unidad==="persona"?"selected":""}>Por persona</option></select></div>
+    </div>
+    <div class="f"><label>Contacto (teléfono, Instagram, web)</label><input name="contacto" value="${v("contacto")}"></div>
+    <div class="f"><label>Notas privadas (solo tú las ves)</label><textarea name="notas">${v("notas")}</textarea></div>
+    <div class="f"><label>Fotos</label>
+      <div class="fphotos">${(F.fotos||[]).map((f,k)=>`<div class="fp"><img src="${f}" alt=""><button type="button" class="x" data-a="fx" data-v="${k}">×</button><button type="button" class="st ${(F.portada||0)===k?"on":""}" data-a="fs" data-v="${k}" title="Portada">★</button></div>`).join("")}</div>
+      <input type="file" id="fph" accept="image/*" multiple>
+      <div class="meta">La estrella marca la foto de portada. Las fotos se reducen solas; con unas 5 a 8 por proveedor es suficiente.</div></div>
+    <div class="acts"><button type="button" class="btn" data-a="cerrar">Cancelar</button><button type="submit" class="btn fill" id="gbtn">Guardar</button></div>
+  </form>`,{noClose:true});
+  document.getElementById("frm").addEventListener("submit",async e=>{
+    e.preventDefault();grab();
+    if(!F.nombre.trim())return;
+    const btn=document.getElementById("gbtn");btn.disabled=true;btn.textContent="Guardando…";
+    try{await guardar(F);toast("Guardado en la nube");closeModal()}
+    catch(err){toast(errMsg(err));btn.disabled=false;btn.textContent="Guardar";console.error(err)}
+  });
+  document.getElementById("fph").addEventListener("change",async e=>{
+    grab();
+    for(const f of e.target.files){try{F.fotos.push(await fileToDataURL(f))}catch(_){}}
+    pintaForm();
+  });
+}
+function grab(){
+  const fd=new FormData(document.getElementById("frm"));
+  for(const k of ["tipo","nombre","nivel","ubicacion","capacidad","incluye","noIncluye","precioMin","precioMax","unidad","contacto","notas"])F[k]=fd.get(k);
+  F.estilos=String(fd.get("estilos")||"").split(",").map(s=>s.trim()).filter(Boolean);
+}
+
+/* ---------- Favoritos ---------- */
+function listaFavs(){return S.provs.filter(p=>S.favs.has(p.id)).sort((a,b)=>TIPOS.indexOf(a.tipo)-TIPOS.indexOf(b.tipo))}
+function favoritosModal(){
+  const lista=listaFavs(),por={};lista.forEach(p=>(por[p.tipo]=por[p.tipo]||[]).push(p));
+  openModal(`<div class="dbody"><h2 class="serif">Sus favoritos</h2>
+    ${lista.length?Object.keys(por).map(t=>`<div class="sec"><h4>${esc(t)}</h4><ul class="favlist">${por[t].map(p=>`<li><b>${esc(p.nombre)}</b>${showCosts()&&priceText(p)?" · "+esc(priceText(p)):""}</li>`).join("")}</ul></div>`).join("")
+      :`<p>Todavía no han marcado ninguno. Toca el corazón en las fichas que les gusten.</p>`}
+    <div class="acts"><button class="btn danger" data-a="limpiarfavs">Empezar con otra pareja</button>${lista.length?`<button class="btn fill" data-a="copiarfavs">Copiar lista</button>`:""}</div></div>`);
+}
+const textoFavs=()=>"Favoritos de la pareja:\n"+listaFavs().map(p=>`• ${p.tipo}: ${p.nombre}${showCosts()&&priceText(p)?" ("+priceText(p)+")":""}`).join("\n");
+
+/* ---------- Respaldo ---------- */
+async function exportar(){
+  toast("Preparando respaldo…");
+  try{
+    const out=[];
+    for(const p of S.provs){const {mini,...rest}=p;out.push({...rest,fotos:await getFotos(p.id)})}
+    const blob=new Blob([JSON.stringify({version:2,proveedores:out})],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="catalogo-demir-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);
+  }catch(e){toast(errMsg(e))}
+}
+async function importar(file){
+  try{
+    const d=JSON.parse(await file.text());const lista=d.proveedores;
+    if(!Array.isArray(lista))throw 0;
+    let n=0;
+    for(const p of lista){if(p&&p.id&&p.nombre){toast("Subiendo "+(++n)+" de "+lista.length+"…");await guardar(p)}}
+    toast("Importados "+n+" proveedores");
+  }catch(e){toast(e?.code?errMsg(e):"El archivo no es válido")}
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-a]");if(!t)return;
+  const a=t.dataset.a,id=t.dataset.id,v=t.dataset.v;
+  if(a==="overlay"){if(e.target===t&&!F&&!document.getElementById("lg"))closeModal();return}
+  switch(a){
+    case"mode":
+      if(v==="editar"&&!S.user){loginModal(()=>{S.mode="editar";S.tipo="Todos";S.estilo="Todos";S.nivel=0;render()});break}
+      S.mode=v;S.tipo="Todos";S.estilo="Todos";S.nivel=0;render();break;
+    case"costos":
+      if(!S.user){loginModal(()=>{S.costos=true;render()});break}
+      S.costos=!S.costos;if(!S.costos)S.nivel=0;render();break;
+    case"login":loginModal();break;
+    case"salir":await signOut(auth);break;
+    case"tipo":S.tipo=v;render();break;
+    case"estilo":S.estilo=v;render();break;
+    case"nivel":S.nivel=Number(v);render();break;
+    case"ver":detalle(id);break;
+    case"fav":case"fav2":{S.favs.has(id)?S.favs.delete(id):S.favs.add(id);saveFavs();if(a==="fav2")detalle(id,G.i);renderBar();renderList();break}
+    case"favs":favoritosModal();break;
+    case"limpiarfavs":if(confirm("¿Borrar los favoritos actuales para empezar con otra pareja?")){S.favs.clear();saveFavs();closeModal();render()}break;
+    case"copiarfavs":try{await navigator.clipboard.writeText(textoFavs());toast("Lista copiada")}catch(_){toast("No se pudo copiar")}break;
+    case"nuevo":formulario(null);break;
+    case"editar":formulario(id);break;
+    case"borrar":{const p=S.provs.find(x=>x.id===id);if(p&&confirm("¿Eliminar “"+p.nombre+"”? Se borra de la nube para siempre.")){try{await borrar(id);toast("Eliminado")}catch(err){toast(errMsg(err))}}break}
+    case"cerrar":S.after=null;closeModal();break;
+    case"prev":go(-1);break;case"next":go(1);break;
+    case"thumb":detalle(G.cur.id,Number(v));break;
+    case"sug":{const inp=document.querySelector('[name="estilos"]');const cur=inp.value.split(",").map(s=>s.trim()).filter(Boolean);if(!cur.includes(v))cur.push(v);inp.value=cur.join(", ");break}
+    case"fx":grab();F.fotos.splice(Number(v),1);if((F.portada||0)>=F.fotos.length)F.portada=0;pintaForm();break;
+    case"fs":grab();F.portada=Number(v);pintaForm();break;
+    case"export":exportar();break;
+    case"import":document.getElementById("imp").click();break;
+  }
+});
+document.addEventListener("change",e=>{if(e.target.id==="imp"&&e.target.files[0]){importar(e.target.files[0]);e.target.value=""}});
+document.addEventListener("keydown",e=>{
+  if(!layer.innerHTML)return;
+  if(e.key==="Escape"&&!document.getElementById("lg"))closeModal();
+  if(G.cur&&e.key==="ArrowLeft")go(-1);
+  if(G.cur&&e.key==="ArrowRight")go(1);
+});
+render();
+</script>
+</body>
+</html>
