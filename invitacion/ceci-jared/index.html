@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu invitación</title>
+
+    <!-- Vista previa al compartir el link (WhatsApp, etc.) — SOLO de Ceci y Jared -->
+    <meta property="og:title" content="Tienes una invitación especial 💌">
+    <meta property="og:description" content="Toca para abrir tu invitación">
+    <meta property="og:image" content="https://demir.com.mx/invitacion/ceci-jared/preview.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#eee4d7">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        html, body { height: 100%; margin: 0; }
+        body {
+            display: flex; align-items: center; justify-content: center;
+            background: #eee4d7; color: #514033;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            text-align: center; padding: 24px; box-sizing: border-box;
+        }
+        .ornamento { font-size: 28px; margin-bottom: 14px; }
+        #mensaje { font-size: 22px; letter-spacing: .5px; }
+        .spinner {
+            width: 26px; height: 26px; margin: 18px auto 0;
+            border: 2px solid rgba(81, 64, 51, .2); border-top-color: #514033;
+            border-radius: 50%; animation: gira .9s linear infinite;
+        }
+        @keyframes gira { to { transform: rotate(360deg); } }
+        .error .spinner { display: none; }
+    </style>
+</head>
+
+<body>
+    <main id="contenido">
+        <div class="ornamento">✧</div>
+        <div id="mensaje">Abriendo tu invitación…</div>
+        <div class="spinner"></div>
+    </main>
+
+    <script>
+    /* Paso rápido de Ceci y Jared: guarda quién es el invitado (cookie para la
+       confirmación) y lo manda directo a su invitación. Sin animación. */
+
+    const DESTINO = "https://www.invitaciones.demir.com.mx/cecijared";
+
+    const params   = new URLSearchParams(window.location.search);
+    const invId    = (params.get("id") || "").trim();
+    const eventoId = (params.get("evento") || "").trim();
+
+    function mostrarError(texto) {
+        document.getElementById("contenido").classList.add("error");
+        document.getElementById("mensaje").textContent = texto;
+    }
+
+    if (!invId || !eventoId) {
+        mostrarError("Este enlace no es válido. Por favor contacta a tu organizadora.");
+    } else {
+        try {
+            const contexto = encodeURIComponent(JSON.stringify({
+                id: invId, evento: eventoId, guardadoEn: Date.now()
+            }));
+            document.cookie =
+                `demir_rsvp_context=${contexto}; Domain=.demir.com.mx; Path=/; Max-Age=86400; SameSite=Lax; Secure`;
+        } catch (e) {
+            console.warn("No fue posible guardar el contexto RSVP:", e);
+        }
+
+        window.location.replace(
+            `${DESTINO}?id=${encodeURIComponent(invId)}&evento=${encodeURIComponent(eventoId)}`
+        );
+    }
+    </script>
+</body>
+</html>
