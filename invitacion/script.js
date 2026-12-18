@@ -50,6 +50,7 @@ const DESTINOS = {
     "mar-gera-mro6": "https://demir.com.mx/invitacion/mar-gera/",
     "den-mt9j": "https://www.invitaciones.demir.com.mx/marioden",
     "flor-daniel-muu8": "https://www.invitaciones.demir.com.mx/flordaniel"
+    " ceci-jared-mxsm": "https://www.invitaciones.demir.com.mx/cecijared"
 };
 
 
